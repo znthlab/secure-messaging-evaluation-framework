@@ -1,6 +1,6 @@
 # SECURE MESSAGING EVALUATION FRAMEWORK
 
-**Last Reviewed:** December 15, 2026
+**Last Reviewed:** December 24, 2026
 
 > **Maintainer's Note:**
 > Most "secure messaging" recommendations are marketing disguised as objective advice, perpetuating the false premise that End-to-End Encryption (E2EE) equals perfect security. It does not. While E2EE protects message *content* in transit, it does nothing to hide the *metadata*: who you are talking to, when, how often, and from where. Cryptography is a useful tool, but it is not a silver bullet. This framework is designed for activists, journalists, and high-risk users who prioritize **metadata minimization, anonymous onboarding, and transport resilience** over convenient but dangerous features like seamless contact syncing or opaque cloud backups.
@@ -55,8 +55,9 @@ Providers must empirically prove they minimize data collection and resist over-c
 **1. Signal**
 - **Architecture:** Centralized, open-source client, audited closed-source server. Uses the Signal Protocol (the industry standard for E2EE).
 - **Pros:** Exceptional, battle-tested content encryption. Strong forward secrecy and future secrecy. Excellent usability.
+- **Jurisdictional Integrity:** In response to Canada's Bill C-22 (Lawful Access Act, enacted December 16, 2026), which mandates metadata retention and threatens encryption, Signal publicly testified and committed to exiting the Canadian market rather than weaken its encryption, build backdoors, or comply with mass surveillance demands. This demonstrates a verifiable, high-stakes commitment to user privacy over market share.
 - **Cons:** Despite marketing claims of holding only "two timestamps," a December 2026 source-code audit ("Beyond Two Timestamps") revealed significant metadata retention. Crucially, the optional username feature does not guarantee anonymity: username hashes are unsalted and lack computational slowdown, allowing trivial offline reverse-engineering of usernames to phone numbers (and vice versa) in milliseconds. The server also retains plaintext registration times, permanent phone-number-to-ID mappings, and millisecond-precision iOS launch tracking via push tokens. Furthermore, it relies heavily on proprietary push notifications (FCM/APNs), which leak metadata to Apple/Google.
-- **Verdict:** The optimal choice for users who prioritize extreme *content* security and usability over strict *anonymity*. Downgraded for high-risk users who must assume the central provider can map their social graph.
+- **Verdict:** The optimal choice for users who prioritize extreme _content_ security and usability over strict _anonymity_. Downgraded for high-risk users who must assume the central provider can map their social graph, though its recent jurisdictional defiance reinforces its baseline ethical commitment and resistance to over-compliance.
 
 **2. Session**
 - **Architecture:** Decentralized, onion-routed messaging network built on the Oxen Service Node network.
